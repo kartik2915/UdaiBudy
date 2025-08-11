@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Udaipur Hidden Gems — Coming Soon</title>
+  <meta name="description" content="Discover Udaipur's offbeat spots — coming soon. Local guides, secret viewpoints, cafes, art & experiences." />
+  <style>
+    :root{
+      --bg:#071025;
+      --card:#0b1220;
+      --accent:#f59e0b;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --max-width:1100px;
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#071022 0%, #0b1630 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      line-height:1.45;
+    }
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.7);
+    }
+    header.hero{
+      display:flex;
+      gap:24px;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px;
+      border-radius:12px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    }
+    .hero-left{flex:1;min-width:260px}
+    h1{margin:0 0 6px;font-size:28px;letter-spacing:0.4px}
+    .tagline{margin:0 0 18px;color:var(--muted)}
+    .countdown{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+    .countdown-item{background:var(--glass);padding:10px 12px;border-radius:10px;text-align:center;min-width:64px}
+    .countdown-item span{display:block;font-weight:700;font-size:18px}
+    .countdown-item small{display:block;color:var(--muted);font-size:12px}
+    form.subscribe{display:flex;gap:8px;margin-bottom:12px}
+    form.subscribe input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    form.subscribe button{padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:#08201a;font-weight:700;cursor:pointer}
+    .preview{margin-top:22px;padding:18px}
+    .preview h2{margin:0 0 12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.008));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .card h3{margin:0 0 8px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .footer{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    .footer a{color:var(--accent);text-decoration:none}
+    .muted{color:var(--muted);font-size:13px}
+    @media (max-width:700px){
+      header.hero{flex-direction:column;align-items:flex-start}
+      form.subscribe{width:100%}
+    }
+
+    /* small decorative image (svg) */
+    .logo {
+      width:84px;height:84px;border-radius:12px;background:linear-gradient(135deg,#0b2a4a,#07243a);display:flex;align-items:center;justify-content:center;margin-right:16px;flex-shrink:0;
+    }
+    .logo svg{width:48px;height:48px;opacity:0.95}
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+    <header class="hero" aria-label="Coming soon hero">
+      <div style="display:flex;align-items:center" class="hero-left">
+        <div class="logo" aria-hidden="true">
+          <!-- simple lake icon -->
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 36c6-6 16-6 22 0s16 6 22 0" stroke="#f7c948" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 46c6-6 16-6 22 0s16 6 22 0" stroke="#fff" stroke-opacity="0.12" stroke-width="2"/>
+            <circle cx="46" cy="18" r="6" fill="#f59e0b" opacity="0.95"/>
+          </svg>
+        </div>
+
+        <div>
+          <h1>Udaipur Hidden Gems</h1>
+          <p class="tagline" id="tagline">Discover offbeat corners of the City of Lakes — secret viewpoints, tiny cafés, craftsmen & local experiences.</p>
+
+          <div class="countdown" aria-live="polite" aria-atomic="true" title="Countdown to launch">
+            <div class="countdown-item"><span id="days">00</span><small>Days</small></div>
+            <div class="countdown-item"><span id="hours">00</span><small>Hours</small></div>
+            <div class="countdown-item"><span id="minutes">00</span><small>Minutes</small></div>
+            <div class="countdown-item"><span id="seconds">00</span><small>Seconds</small></div>
+          </div>
+
+          <form id="notifyForm" class="subscribe" onsubmit="return handleSubscribe(event)">
+            <input id="email" type="email" placeholder="Aapka email (notify karenge)" required aria-label="Email address">
+            <button type="submit">Notify Me</button>
+          </form>
+          <p style="margin:0;color:var(--muted);font-size:13px">Neeche preview dekhiye — content ready hai.</p>
+        </div>
+      </div>
+
+      <div style="min-width:240px;max-width:320px">
+        <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px">
+          <h3 style="margin:0 0 8px">Launch Date</h3>
+          <p style="margin:0;color:var(--muted)"><strong id="launchDateText">--</strong></p>
+          <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">Mail: <a href="mailto:hello@udaipurgems.example" style="color:var(--accent)">hello@udaipurgems.example</a></p>
+        </div>
+      </div>
+    </header>
+
+    <section class="preview" aria-labelledby="preview-heading">
+      <h2 id="preview-heading">Sneak peek — Hidden Gems (Udaipur)</h2>
+      <div class="grid" id="gemsGrid">
+        <!-- Cards injected by JS for easy editing -->
+      </div>
+    </section>
+
+    <footer class="footer" role="contentinfo">
+      <p>Collaborate or suggest a gem? <a href="mailto:hello@udaipurgems.example">hello@udaipurgems.example</a></p>
+      <p class="muted">Made with ♥ · Launch: <span id="launchDateTextFooter"></span></p>
+    </footer>
+  </main>
+
+  <script>
+    /**********************
+     * CONFIG
+     **********************/
+    // Set your launch date here (year, monthIndex (0-11), day, hour, minute, second)
+    // Example: 1 Sep 2025 00:00:00 -> new Date(2025, 8, 1, 0, 0, 0)
+    const LAUNCH_DATE = new Date(2025, 8, 1, 0, 0, 0);
+
+    // Sample content: Udaipur hidden gems (you can edit/add)
+    const HIDDEN_GEMS = [
+      {
+        title: "1. Jungle Viewpoint (early-morning)",
+        desc: "Shahar ke east mein ek chhota viewpoint — sunrise aur misty lake views. Best for early photographers."
+      },
+      {
+        title: "2. Stepwell Haveli",
+        desc: "Ek restored haveli jisme chhota stepwell hai. Local miniature artists aur private visits available."
+      },
+      {
+        title: "3. Rooftop Chai Corner",
+        desc: "Local family chalane wala rooftop stall — evening chai, papad aur authentic conversations."
+      },
+      {
+        title: "4. Artisan Alley",
+        desc: "Chhoti gali jahan metalwork, blockprinting aur miniature painting hoti hai — demos aur small buys."
+      },
+      {
+        title: "5. Silent Lake (offbeat)",
+        desc: "City Palace se door 20 mins — shaant lake, birdwatching aur short nature walk."
+      },
+      {
+        title: "6. Pottery Village Experience",
+        desc: "Half-day pottery workshop — apna khud ka bowl banao aur potters se milo."
+      }
+    ];
+
+    /**********************
+     * UI INIT
+     **********************/
+    document.getElementById('launchDateText').textContent = LAUNCH_DATE.toDateString();
+    document.getElementById('launchDateTextFooter').textContent = LAUNCH_DATE.toDateString();
+
+    // Populate preview grid
+    const grid = document.getElementById('gemsGrid');
+    HIDDEN_GEMS.forEach(g => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      const h3 = document.createElement('h3');
+      h3.textContent = g.title;
+      const p = document.createElement('p');
+      p.textContent = g.desc;
+      card.appendChild(h3);
+      card.appendChild(p);
+      grid.appendChild(card);
+    });
+
+    /**********************
+     * COUNTDOWN (careful step-by-step arithmetic)
+     **********************/
+    function pad(n){ return String(n).padStart(2,'0'); }
+
+    function updateCountdown(){
+      const now = new Date();
+      let diff = LAUNCH_DATE.getTime() - now.getTime(); // ms until launch
+
+      if(diff <= 0){
+        // launched
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        document.getElementById('tagline').textContent = 'We are live! Explore Udaipur Hidden Gems.';
+        return;
+      }
+
+      // constants (calculated explicitly)
+      const msInSecond = 1000;
+      const msInMinute = 60 * msInSecond; // 60,000
+      const msInHour = 60 * msInMinute; // 3,600,000
+      const msInDay = 24 * msInHour; // 86,400,000
+
+      const days = Math.floor(diff / msInDay);
+      diff = diff - (days * msInDay);
+
+      const hours = Math.floor(diff / msInHour);
+      diff = diff - (hours * msInHour);
+
+      const minutes = Math.floor(diff / msInMinute);
+      diff = diff - (minutes * msInMinute);
+
+      const seconds = Math.floor(diff / msInSecond);
+
+      document.getElementById('days').textContent = pad(days);
+      document.getElementById('hours').textContent = pad(hours);
+      document.getElementById('minutes').textContent = pad(minutes);
+      document.getElementById('seconds').textContent = pad(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /**********************
+     * SUBSCRIBE (demo)
+     **********************/
+    function handleSubscribe(e){
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      if(!email) return false;
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if(!valid){
+        alert('Kripya sahi email daalein.');
+        return false;
+      }
+
+      // Demo fallback: open mail client prefilled (replace with real backend later)
+      const subject = encodeURIComponent('Notify me about Udaipur Hidden Gems launch');
+      const body = encodeURIComponent('Hi,\n\nPlease add me to the notification list for Udaipur Hidden Gems. My email: ' + email + '\n\nThanks!');
+      // open mail client
+      window.location.href = `mailto:hello@udaipurgems.example?subject=${subject}&body=${body}`;
+
+      // local friendly confirmation
+      alert('Dhanyavaad! Aapka mail client open ho raha hai (demo mode).');
+      return false;
+    }
+
+    // Accessibility: allow Enter to submit when focused on input
+    document.getElementById('email').addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter') {
+        ev.preventDefault();
+        document.getElementById('notifyForm').dispatchEvent(new Event('submit', {cancelable: true, bubbles: true}));
+      }
+    });
+  </script>
+</body>
+</html>
